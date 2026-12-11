@@ -1,0 +1,83 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArcaMea — Proposta Mobile</title><style>
+*{box-sizing:border-box}
+:root{--bg:#f2efe9;--card:#fffdfa;--ink:#26221f;--mut:#6e6259;--line:#e8dfd4;--acc:#955b3b;--soft:#f8ece2;--dark:#2b2724;--ok:#356a55;--sh1:0 1px 2px rgba(43,39,36,.06);--sh2:0 8px 22px rgba(43,39,36,.09);--sh3:0 18px 44px rgba(43,39,36,.13)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.doc{max-width:1160px;margin:0 auto;padding:38px 30px 80px}
+.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:26px}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font:40px/1.08 Georgia,serif;margin:10px 0 8px;letter-spacing:-.02em}
+.lead{max-width:740px;color:var(--mut);font-size:15px;margin:0}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.principle{border-top:2px solid var(--acc);padding-top:9px}
+.principle b{font-size:13px;display:block;margin-bottom:2px}
+.principle span{font-size:12px;color:var(--mut)}
+.tokens{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.sw{width:29px;height:29px;border-radius:8px;border:1px solid var(--line)}
+.tk{font-size:10px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-right:5px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.cap{font:20px/1.2 Georgia,serif;margin:0 0 3px}
+.note{font-size:12px;color:var(--mut);margin:0 0 9px}
+.phone{width:100%;max-width:300px;aspect-ratio:300/580;background:var(--card);border:8px solid var(--dark);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:var(--sh3)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:74px;height:13px;background:var(--dark);border-radius:0 0 11px 11px;z-index:2}
+.status{height:32px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font-size:10px;color:var(--mut)}
+.content{flex:1;padding:8px 14px 12px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.tabbar{height:46px;flex:none;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;font-size:10px;color:var(--mut);padding:0 6px}
+.tabbar b.on{color:var(--acc);font-weight:700}
+h3{margin:0;font-size:16px;font-weight:650}
+.row{display:flex;align-items:center;gap:10px}
+.small{font-size:11px;color:var(--mut);line-height:1.35}
+.field{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:8px 13px;border-radius:11px;background:var(--acc);color:#fff;font:inherit;font-size:12px;font-weight:650;border:0}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pill{display:inline-block;font-size:10px;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--acc);font-weight:700}
+.card{border:1px solid var(--line);border-radius:13px;padding:11px;background:#fff;box-shadow:var(--sh1)}
+.item{border-bottom:1px solid var(--line);padding:8px 1px}
+.item b{font-size:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11px;padding:5px 9px;border-radius:999px;background:var(--soft);color:var(--acc);font-weight:650}
+.chip.on{background:var(--acc);color:#fff}
+.bigcode{font-family:Georgia,serif;font-size:29px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--acc) 0 68%,var(--soft) 68% 100%);display:grid;place-items:center}
+.ring span{width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:10px;color:var(--acc);font-weight:700}
+.word{border:1px solid var(--line);border-radius:9px;padding:8px;font-size:11px;font-weight:650;text-align:center;background:#fff}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fab{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:20px;align-self:flex-end;box-shadow:var(--sh2)}
+.note-box{background:var(--soft);border-radius:10px;padding:9px;font-size:10px;color:#6c503c}
+.ghost{border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mut);font-size:10px}
+.trust{margin-top:14px;font-size:12px;line-height:1.4;color:var(--ok);display:flex;gap:7px;align-items:flex-start}
+.trust:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);margin-top:6px;flex:none}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:auto;box-shadow:var(--sh2)}
+.opt{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:11px}
+.tog{width:27px;height:15px;border-radius:999px;background:var(--acc);position:relative;flex:none}
+.tog:after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+@media (max-width:900px){.doc{padding:24px 18px 60px}.principles{grid-template-columns:1fr}.phones{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}h1{font-size:32px}}
+@media (max-width:420px){.doc{padding:20px 12px 48px}.phone{max-width:100%}}
+</style></head><body><div class="doc">
+<header class="hero"><div class="kicker">Proposta completa · Mobile</div><h1>Senhas no bolso, sem complicação</h1><p class="lead">Uma linguagem quente e táctil para Android e iOS: cantos generosos, terracota em vez de verde clínico, alvos grandes, folhas em vez de janelas. Cada ecrã cabe numa mão.</p>
+<div class="principles"><div class="principle"><b>Uma mão só</b><span>Ações principais na metade inferior do ecrã.</span></div><div class="principle"><b>Grupos em chips</b><span>Trocar de categoria é um toque, não um menu.</span></div><div class="principle"><b>2FA em destaque</b><span>Dígitos grandes, emissor por baixo, anel de tempo.</span></div></div>
+<div class="tokens"><span class="tk">Paleta</span><i class="sw" style="background:#955b3b"></i><i class="sw" style="background:#f8ece2"></i><i class="sw" style="background:#fffdfa"></i><i class="sw" style="background:#2b2724"></i><span class="tk" style="margin-left:14px">Forma</span><span class="pill">cantos 13px</span><span class="pill">folhas inferiores</span></div>
+<p class="trust">Privacidade por omissão: os segredos ficam no dispositivo; a rede só sincroniza o que o utilizador pedir.</p>
+</header>
+
+<div class="phones">
+<section><h2 class="cap">01 · Criar cofre</h2><p class="note">Uma frase com espaços e três regras simples.</p><div class="phone"><i class="notch"></i><div class="status"><span>9:41</span><span>●●●</span></div><div class="content"><div class="pill">Primeiro passo</div><h3>A sua frase-mestre</h3><p class="small">Só precisa de lembrar desta. Os espaços contam.</p><div class="field">•••••••••••••• ••• ••••••</div><div class="note-box">Inclua um número, uma maiúscula e um símbolo.<br>Ex.: “Na minha casa todo mundo é bamba, 123 @ samba”</div><button type="button" class="btn" style="margin-top:auto">Criar cofre</button></div><div class="tabbar"><b class="on">Início</b><b>Senhas</b><b>Códigos</b><b>Eu</b></div></div></section>
+
+<section><h2 class="cap">02 · Verificar a frase</h2><p class="note">A prova é curta: três palavras sorteadas.</p><div class="phone"><i class="notch"></i><div class="status"><span>9:41</span><span>●●●</span></div><div class="content"><div class="row" style="justify-content:space-between"><h3>Guarde a sua frase</h3><span class="pill">Única vez</span></div><div class="words"><span class="word">café</span><span class="word">janela</span><span class="word">outono</span><span class="word">lago</span><span class="word">tambor</span><span class="word">silva</span></div><p class="small">Escreva as palavras 2, 5 e 6.</p><div class="field">2 · ______</div><div class="field">5 · ______</div><div class="field">6 · ______</div><button type="button" class="btn" style="margin-top:auto">Confirmar</button></div><div class="tabbar"><b>Início</b><b>Senhas</b><b>Códigos</b><b>Eu</b></div></div></section>
+
+<section><h2 class="cap">03 · Desbloqueio</h2><p class="note">Digital primeiro, frase-mestre sempre ao lado.</p><div class="phone"><i class="notch"></i><div class="status"><span>9:41</span><span>●●●</span></div><div class="content" style="text-align:center;justify-content:center"><div style="width:62px;height:62px;border:2px solid var(--acc);border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:26px;color:var(--acc)">◉</div><h3 style="margin-top:14px">Abrir o ArcaMea</h3><p class="small">Toque para confirmar que é você.</p><button type="button" class="btn" style="margin-top:18px">Usar digital</button><button type="button" class="btn g">Usar frase-mestre</button><p class="small" style="margin-top:8px"><u>Recuperar cofre</u></p></div><div class="tabbar"><b>Início</b><b>Senhas</b><b>Códigos</b><b>Eu</b></div></div></section>
+
+<section><h2 class="cap">04 · Cofre com grupos</h2><p class="note">Chips de categorias e uma lista curta.</p><div class="phone"><i class="notch"></i><div class="status"><span>9:41</span><span>●●●</span></div><div class="content"><h3>As minhas senhas</h3><div class="chips"><span class="chip on">Todas</span><span class="chip">Bancos</span><span class="chip">Trabalho</span><span class="chip">Pessoal</span><span class="chip">Redes</span></div><div class="field">Procurar…</div><div class="item"><b>Banco Aurora</b><div class="small">bancos · ana</div></div><div class="item"><b>Empresa — email</b><div class="small">trabalho · 2 ativa</div></div><div class="item"><b>Instagram</b><div class="small">redes</div></div><div class="fab">+</div></div><div class="tabbar"><b>Início</b><b class="on">Senhas</b><b>Códigos</b><b>Eu</b></div></div></section>
+
+<section><h2 class="cap">05 · Detalhe da entrada</h2><p class="note">Ver, copiar, preencher. Nunca tudo ao mesmo tempo.</p><div class="phone"><i class="notch"></i><div class="status"><span>9:41</span><span>●●●</span></div><div class="content"><div class="row" style="justify-content:space-between"><h3>Banco Aurora</h3><span class="chip">bancos</span></div><div class="card"><div class="small">Utilizador</div><b>ana.silva@email.pt</b></div><div class="card"><div class="small">Senha</div><div style="letter-spacing:.08em;margin:4px 0 8px">••••••••••••</div><div class="row"><button type="button" class="btn">Mostrar</button><button type="button" class="btn g">Copiar</button></div></div><div class="card"><div class="small">Código 2FA</div><div class="bigcode" style="font-size:23px;margin-top:4px">482 913</div></div><div class="small">A cópia limpa-se sozinha.</div></div><div class="tabbar"><b>Início</b><b class="on">Senhas</b><b>Códigos</b><b>Eu</b></div></div></section>
+
+<section><h2 class="cap">06 · Gerador</h2><p class="note">Gerar é um gesto, copiar é outro.</p><div class="phone"><i class="notch"></i><div class="status"><span>9:41</span><span>●●●</span></div><div class="content"><h3>Nova senha</h3><div class="card"><div style="font-family:ui-monospace,monospace;font-size:14px;word-break:break-all">rT7#kQ2!pL9@vN4%</div></div><div class="note-box">20 caracteres · forte o suficiente para contas importantes.</div><div class="chips"><span class="chip on">Forte</span><span class="chip">Fácil de digitar</span><span class="chip">Máxima</span></div><button type="button" class="btn" style="margin-top:auto">Gerar e copiar</button><button type="button" class="btn g">Gerar outra</button></div><div class="tabbar"><b>Início</b><b>Senhas</b><b>Códigos</b><b>Eu</b></div></div></section>
+
+<section><h2 class="cap">07 · Códigos 2FA</h2><p class="note">Um código por cartão, com tempo restante.</p><div class="phone"><i class="notch"></i><div class="status"><span>9:41</span><span>●●●</span></div><div class="content"><div class="row" style="justify-content:space-between"><h3>Códigos</h3><span class="pill">3 contas</span></div><div class="card"><div class="row" style="justify-content:space-between"><b>Banco Aurora</b><div class="ring" style="background:conic-gradient(var(--acc) 0 60%,var(--soft) 60% 100%)"><span>18s</span></div></div><div class="bigcode" style="margin-top:6px">482 913</div><div class="small">ana · bancos</div></div><div class="card"><div class="row" style="justify-content:space-between"><b>Empresa</b><div class="ring" style="background:conic-gradient(var(--acc) 0 37%,var(--soft) 37% 100%)"><span>11s</span></div></div><div class="bigcode" style="font-size:22px;margin-top:4px">715 204</div></div><p class="small">Toque num código para copiar.</p></div><div class="tabbar"><b>Início</b><b>Senhas</b><b class="on">Códigos</b><b>Eu</b></div></div></section>
+
+<section><h2 class="cap">08 · Preenchimento</h2><p class="note">Folha inferior: o site é sempre nomeado.</p><div class="phone"><i class="notch"></i><div class="status"><span>9:41</span><span>●●●</span></div><div class="content"><div class="ghost" style="flex:0 0 150px"><b style="color:var(--ink)">banco.pt</b><br>página de entrada<br><div class="field" style="margin-top:14px">Senha · ••••</div></div><div class="sheet"><div class="pill">Preencher em banco.pt</div><b style="display:block;margin:8px 0 2px">Banco Aurora</b><div class="small">ana.silva@email.pt</div><button type="button" class="btn" style="margin-top:8px;width:100%">Usar senha</button><button type="button" class="btn g" style="margin-top:5px;width:100%">Copiar código 2FA</button></div></div><div class="tabbar"><b>Início</b><b>Senhas</b><b>Códigos</b><b>Eu</b></div></div></section>
+
+<section><h2 class="cap">09 · Dispositivos</h2><p class="note">O enrolamento acontece com aprovação de outro dispositivo.</p><div class="phone"><i class="notch"></i><div class="status"><span>9:41</span><span>●●●</span></div><div class="content"><h3>Dispositivos</h3><div class="card"><div class="row" style="justify-content:space-between"><b>Este telemóvel</b><span class="pill">Atual</span></div><div class="small">Visto agora</div></div><div class="card"><b>Computador de casa</b><div class="small">Visto ontem · remover</div></div><div class="note-box">Novo dispositivo? Aprove no que já usa e confirme com a digital.</div><button type="button" class="btn" style="margin-top:auto">Adicionar dispositivo</button><button type="button" class="btn g">Recuperar com frase</button></div><div class="tabbar"><b>Início</b><b>Senhas</b><b>Códigos</b><b class="on">Eu</b></div></div></section>
+
+<section><h2 class="cap">10 · Offline e segurança</h2><p class="note">Sem ligação é um estado normal; a segurança é visível.</p><div class="phone"><i class="notch"></i><div class="status"><span>9:41</span><span>●●●</span></div><div class="content"><div class="note-box">Sem ligação · as suas senhas continuam disponíveis neste telemóvel.</div><h3>Segurança</h3><div class="opt"><span>Bloquear ao pousar</span><i class="tog"></i></div><div class="opt"><span>Impedir capturas</span><i class="tog"></i></div><div class="opt"><span>Limpar cópia em 10 s</span><i class="tog"></i></div><div class="opt"><span>Preencher só ao tocar</span><i class="tog"></i></div><div class="card"><b>PIN de emergência</b><div class="small">Abre um cofre alternativo, sem avisar ninguém.</div></div></div><div class="tabbar"><b>Início</b><b>Senhas</b><b>Códigos</b><b class="on">Eu</b></div></div></section>
+</div></div></body></html>

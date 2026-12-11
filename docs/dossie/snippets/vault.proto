@@ -1,0 +1,76 @@
+// ArcaMea — esqueleto de esquema protobuf para o formato de fio e de cofre.
+// Respeita as regras da §7 de docs/ARQUITETURA.md:
+//   · envelope preenchido até buckets de 4/16/64 KiB (pad = zeros);
+//   · serialização determinística para bytes assinados;
+//   · sem `map` em mensagens assinadas (repeated Field ordenado por nome);
+//   · field numbers nunca reutilizados; campos removidos -> `reserved`.
+
+syntax = "proto3";
+package arcamea.v1;
+option optimize_for = SPEED;
+
+enum Kind {
+  KIND_UNSPECIFIED = 0;
+  VAULT_HEADER = 1;
+  RECORD = 2;
+  SYNC_BATCH = 3;
+  OPAQUE_MSG = 4;
+  COMMAND = 5;
+}
+
+// Toda mensagem trafega dentro deste envelope. `payload` é SEMPRE cifrotexto
+// AEAD (XChaCha20-Poly1305); protobuf não é criptografia.
+message Envelope {
+  uint32 version = 1;       // versão do envelope, não do cofre
+  Kind kind = 2;
+  bytes payload = 3;
+  bytes pad = 4;            // validado: todos os bytes zero; tamanho total = bucket
+}
+
+message KdfParams {
+  uint32 suite = 1;         // 1 = Argon2id v1.3
+  uint32 memory_kib = 2;
+  uint32 iterations = 3;
+  uint32 parallelism = 4;
+}
+
+message DeviceWrap {
+  bytes device_pub = 1;     // X25519 pública
+  bytes wrapped_vmk = 2;    // VMK embrulhada para este dispositivo
+  uint64 revoked_at = 3;    // 0 = ativo
+}
+
+message VaultHeader {
+  uint32 format_version = 1;
+  uint32 suite_id = 2;
+  KdfParams kdf = 3;
+  bytes kdf_salt = 4;
+  bytes wrapped_vmk_password = 5;   // KEK derivada da frase-mestre
+  bytes wrapped_vmk_backup = 6;     // KEK derivada da frase de backup
+  repeated DeviceWrap device_wraps = 7;
+  bytes vault_pub = 8;              // X25519 pública derivada da VMK
+  uint64 rev = 9;
+  reserved 10, 11;                  // campos retirados: nunca reutilizar
+}
+
+message Field {
+  string name = 1;
+  bytes value = 2;          // cifrotexto com AAD = vault_id|record_id|name|versão|suite
+}
+
+message Record {
+  bytes record_id = 1;      // 128 bits aleatórios, opaco ao servidor
+  uint64 rev = 2;           // contador de Lamport
+  bytes device_id = 3;
+  bytes prev_mac = 4;       // corrente de integridade: deteta rollback/fork
+  repeated Field fields = 5; // ORDENADO por name; proibido protobuf `map`
+  bytes conflict_of = 6;    // cópia de conflito preservada, nunca descartada
+  bytes mac = 7;            // MAC sobre a serialização determinística sem este campo
+  reserved 8;
+}
+
+message SyncBatch {
+  uint64 from_rev = 1;
+  repeated Record records = 2;
+  bytes checkpoint = 3;     // opcional: âncora assinada fora do servidor
+}

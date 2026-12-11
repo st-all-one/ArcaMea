@@ -1,0 +1,79 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArcaMea — Proposta Plugin v2</title><style>
+*{box-sizing:border-box}
+:root{--paper:#f2efe9;--panel:#fffdfa;--ink:#26221f;--mut:#6e6259;--line:#e8dfd4;--acc:#955b3b;--soft:#f8ece2;--ok:#356a55;--dark:#2b2724;--sh1:0 1px 2px rgba(43,39,36,.06);--sh2:0 8px 22px rgba(43,39,36,.09);--sh3:0 18px 44px rgba(43,39,36,.13)}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.doc{max-width:1160px;margin:0 auto;padding:38px 30px 80px}
+.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:26px}
+.kicker{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:750}
+.display{font:40px/1.08 Georgia,serif;margin:10px 0 8px;letter-spacing:-.02em}
+.lead{max-width:750px;color:var(--mut);font-size:15px;margin:0}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.principle{border-top:2px solid var(--acc);padding-top:9px}
+.principle b{font-size:13px;display:block;margin-bottom:2px}
+.principle span{font-size:12px;color:var(--mut)}
+.system{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px;align-items:center}
+.sw{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);box-shadow:var(--sh1)}
+.tk{font-size:10px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.type{font:25px Georgia,serif;margin-right:9px}.type.s{font:14px system-ui;margin-right:9px}.type.xs{font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-right:9px}
+.sh{width:56px;height:32px;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:10px;color:var(--mut)}
+.sh.a{box-shadow:var(--sh1)}.sh.b{box-shadow:var(--sh2)}.sh.c{box-shadow:var(--sh3)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.cap{font:20px/1.2 Georgia,serif;margin:0 0 3px}
+.note{font-size:12px;color:var(--mut);margin:0 0 9px}
+.popup{width:100%;max-width:330px;background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--sh2)}
+.phead{padding:11px 13px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#fbf8f3}
+.mark{width:22px;height:22px;border-radius:6px;background:var(--acc);color:#fff;font-weight:750;display:grid;place-items:center;font-size:11px}
+.brand{font:15px Georgia,serif;margin-left:8px}
+.state{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
+.pbody{padding:12px;display:flex;flex-direction:column;gap:8px;min-height:226px}
+.pfoot{padding:9px 12px;border-top:1px solid var(--line);display:flex;gap:6px;background:#fdfbf7}
+.trust{padding:7px 12px;border-top:1px solid var(--line);font-size:11px;line-height:1.35;color:var(--ok);background:#fdfbf7}
+.trust:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:7px 11px;border-radius:9px;background:var(--acc);color:#fff;font:inherit;font-size:12px;font-weight:700;border:0;box-shadow:var(--sh1)}
+.btn.g{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.btn.w{background:#f6e7e2;color:#7d3d2a;border:1px solid #e5c9be}
+.origin{font-size:10px;color:var(--mut);font-family:ui-monospace,SFMono-Regular,monospace;word-break:break-all}
+.entry{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;box-shadow:var(--sh1)}
+.entry b{font-size:12px}
+.small{font-size:11px;color:var(--mut);line-height:1.35}
+.field{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;color:var(--ink);box-shadow:var(--sh1)}
+.code{font:27px/1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.pill{display:inline-block;font-size:10px;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--acc);font-weight:700}
+.ring{width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--acc) 0 68%,var(--soft) 68% 100%);display:grid;place-items:center;box-shadow:var(--sh1)}
+.ring span{width:33px;height:33px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:10px;color:var(--acc);font-weight:750}
+.opt{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:11px}
+.tog{width:25px;height:14px;border-radius:999px;background:var(--acc);position:relative}
+.tog:after{content:"";position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff}
+.tog.off{background:#d6ccc0}
+.page{background:#fffdfa;color:var(--ink);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--sh2);width:100%;max-width:330px}
+.brief{background:#f7f3ed;padding:8px 10px;font-size:10px;color:var(--mut);border-bottom:1px solid var(--line)}
+.pagec{padding:14px;display:flex;flex-direction:column;gap:9px;min-height:292px}
+.pf{border:1px solid var(--line);border-radius:8px;padding:9px;font-size:11px;position:relative;background:#fff;box-shadow:var(--sh1)}
+.tip{position:absolute;right:6px;top:-11px;background:var(--acc);color:#fff;font-size:10px;padding:4px 8px;border-radius:6px}
+.alert{font-size:11px;padding:9px;border-radius:8px;background:var(--soft);color:#6c503c;border-left:2px solid var(--acc)}
+@media (max-width:900px){.doc{padding:24px 18px 60px}.principles{grid-template-columns:1fr}.cards{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.display{font-size:32px}}
+</style></head><body><div class="doc">
+<header class="hero"><div class="kicker">Proposta completa · Plugin Firefox · v2</div><h1 class="display">O mesmo calor, no canto do browser</h1><p class="lead">O plugin herda a linguagem mobile: papel quente, terracota, Georgia nos títulos e sombras curtas. Continua pequeno e discreto, mas agora com a mesma hierarquia tipográfica e os mesmos sinais de confiança do telemóvel.</p>
+<div class="principles"><div class="principle"><b>Domínio antes do segredo</b><span>A origem exata é a primeira informação do popup.</span></div><div class="principle"><b>Uma ação por ecrã</b><span>Botão principal em terracota; o resto é secundário.</span></div><div class="principle"><b>Confiança em cada rodapé</b><span>Uma frase factual explica onde o segredo ficou.</span></div></div>
+<div class="system"><div><span class="tk">Cor</span><i class="sw" style="background:#955b3b"></i><i class="sw" style="background:#f8ece2"></i><i class="sw" style="background:#fffdfa"></i><i class="sw" style="background:#3f7b63"></i></div><div><span class="tk">Tipos</span><span class="type">Aa</span><span class="type s">Aa</span><span class="type xs">Aa</span></div><div><span class="tk">Sombras</span><span class="sh a">1</span><span class="sh b">2</span><span class="sh c">3</span></div></div>
+</header>
+
+<div class="cards">
+<section><h2 class="cap">01 · Popup principal</h2><p class="note">Entradas correspondentes ao site atual.</p><div class="popup"><div class="phead"><div class="row"><div class="mark">A</div><span class="brand">ArcaMea</span></div><span class="state">1 entrada</span></div><div class="pbody"><div class="origin">https://banco.pt/entrar</div><div class="entry"><b>Banco Aurora</b><div class="small">ana.silva@email.pt · bancos</div></div><p class="small">Correspondência exata com este site.</p></div><div class="pfoot"><button type="button" class="btn">Preencher</button><button type="button" class="btn g">Ver código 2FA</button></div><div class="trust">O preenchimento só acontece ao seu clique</div></div></section>
+
+<section><h2 class="cap">02 · Sugestão no campo</h2><p class="note">A página continua visível; a sugestão aparece só ao tocar.</p><div class="page"><div class="brief">https://empresa.pt · ligação segura</div><div class="pagec"><b style="font:17px Georgia,serif">Entrar</b><div class="pf">Email</div><div class="pf">Senha<span class="tip">ArcaMea · Empresa ▾</span></div><div class="entry" style="margin-top:auto"><b>Empresa — email</b><div class="small">Toque para preencher nesta página.</div></div></div><div class="trust">Nunca preenchemos sem gesto seu</div></div></section>
+
+<section><h2 class="cap">03 · Interceptar nova senha</h2><p class="note">Guardar é uma decisão, com escolha de grupo.</p><div class="popup"><div class="phead"><div class="row"><div class="mark">A</div><span class="brand">ArcaMea</span></div><span class="state">Novo</span></div><div class="pbody"><div class="origin">https://novo-site.pt/registar</div><p class="small" style="color:var(--ink)">Encontrámos uma senha nova nesta página.</p><div class="field">Utilizador · ana</div><div class="field">Senha · ••••••••••</div><span class="pill">Grupo: Redes ▾</span></div><div class="pfoot"><button type="button" class="btn">Guardar senha</button><button type="button" class="btn g">Agora não</button></div><div class="trust">Guardada no cofre local, com o domínio desta página</div></div></section>
+
+<section><h2 class="cap">04 · Gerar no popup</h2><p class="note">O plugin mostra o resultado; a geração acontece no cofre.</p><div class="popup"><div class="phead"><div class="row"><div class="mark">A</div><span class="brand">ArcaMea</span></div><span class="state">Gerador</span></div><div class="pbody"><div class="field" style="font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.04em">rT7#kQ2!pL9@vN4%</div><div class="row" style="justify-content:space-between"><span class="small">Comprimento</span><span class="pill">20</span></div><div class="small">Gerada para este site, com as regras dele.</div></div><div class="pfoot"><button type="button" class="btn">Copiar</button><button type="button" class="btn g">Outra</button></div><div class="trust">Aleatoriedade gerada no dispositivo</div></div></section>
+
+<section><h2 class="cap">05 · Código 2FA</h2><p class="note">Dígitos Georgia com numeração tabular, anel de tempo.</p><div class="popup"><div class="phead"><div class="row"><div class="mark">A</div><span class="brand">ArcaMea</span></div><div class="ring"><span>18s</span></div></div><div class="pbody" style="align-items:center;justify-content:center"><span class="small" style="letter-spacing:.1em;text-transform:uppercase">Banco Aurora · Ana</span><div class="code">482 913</div><span class="small">Muda automaticamente</span></div><div class="pfoot"><button type="button" class="btn">Copiar código</button><button type="button" class="btn g">Voltar</button></div><div class="trust">Código calculado localmente, com o relógio do dispositivo</div></div></section>
+
+<section><h2 class="cap">06 · Cofre bloqueado</h2><p class="note">O plugin não guarda chaves: pede ao cofre local.</p><div class="popup"><div class="phead"><div class="row"><div class="mark">A</div><span class="brand">ArcaMea</span></div><span class="state">Bloqueado</span></div><div class="pbody" style="justify-content:center;text-align:center"><div style="width:46px;height:46px;border:2px solid var(--acc);border-radius:50%;margin:0 auto;display:grid;place-items:center;color:var(--acc);font-size:20px">◉</div><p class="small" style="color:var(--ink)">O cofre abre numa janela separada. A frase-mestre não é escrita aqui.</p></div><div class="pfoot"><button type="button" class="btn">Abrir cofre local</button></div><div class="trust">A frase-mestre não passa pelo browser</div></div></section>
+
+<section><h2 class="cap">07 · Site não correspondente</h2><p class="note">Nunca preenche num domínio parecido — diz porquê.</p><div class="popup"><div class="phead"><div class="row"><div class="mark">A</div><span class="brand">ArcaMea</span></div><span class="state">Aviso</span></div><div class="pbody"><div class="origin">https://banco.pt.seguro-login.com</div><div class="alert">Este endereço não é o guardado. A entrada é para <b>banco.pt</b>, exatamente.</div><p class="small">Se reconhecer o site, pode adicionar esta origem a partir do cofre.</p></div><div class="pfoot"><button type="button" class="btn w">Não preencher</button><button type="button" class="btn g">Gerir origens</button></div><div class="trust">Correspondência exata: sem sufixos nem heurísticas</div></div></section>
+
+<section><h2 class="cap">08 · Preferências e estado</h2><p class="note">Poucas opções, todas com explicação curta.</p><div class="popup"><div class="phead"><div class="row"><div class="mark">A</div><span class="brand">ArcaMea</span></div><span class="state">Preferências</span></div><div class="pbody"><div class="opt"><span>Preencher só ao clique</span><i class="tog"></i></div><div class="opt"><span>Oferecer gerador</span><i class="tog"></i></div><div class="opt"><span>Limpar cópia em 10 s</span><i class="tog"></i></div><div class="opt"><span>Permitir em modo privado</span><i class="tog off"></i></div><div class="small">Sem ligação ao servidor: o cofre local responde.</div></div><div class="pfoot"><button type="button" class="btn g">Abrir WebApp</button></div><div class="trust">O plugin funciona offline com a cache cifrada</div></div></section>
+</div></div></body></html>
